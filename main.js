@@ -232,6 +232,66 @@
     }
   });
 
-  function renderAll() { renderPlans(); renderCalc(); renderReviews(); renderPortfolio(); observe(); }
+  /* ---------- тексты: статус и подзаголовок ---------- */
+  function renderTexts() {
+    const badge = $('.hero .badge');
+    if (badge && S.status && S.status.open === false) {
+      badge.innerHTML = '<b style="color:#fbbf24">●</b> ' + T('Сейчас много заказов — запись в порядке очереди', 'Зараз багато замовлень — запис у порядку черги');
+    }
+    const lead = $('.hero .lead');
+    if (lead && S.hero && S.hero.lead && $('[data-i18n="lead"]')) lead.textContent = L(S.hero, 'lead');
+  }
+
+  /* ---------- FAQ ---------- */
+  function renderFaq() {
+    const box = $('.faq'); if (!box || !Array.isArray(S.faq)) return;
+    box.innerHTML = S.faq.map(f => `<details class="reveal show"><summary>${esc(L(f, 'q'))}</summary><p>${esc(L(f, 'a'))}</p></details>`).join('');
+  }
+
+  /* ---------- блог ---------- */
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function md(src) {
+    const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    const lines = String(src || '').replace(/\r/g, '').split('\n');
+    let html = '', para = [], list = [];
+    const flushP = () => { if (para.length) { html += '<p>' + para.map(inline).join('<br>') + '</p>'; para = []; } };
+    const flushL = () => { if (list.length) { html += '<ul>' + list.map(l => '<li>' + inline(l) + '</li>').join('') + '</ul>'; list = []; } };
+    lines.forEach(raw => {
+      const l = raw.trim();
+      if (!l) { flushP(); return; }
+      if (/^#{2,3}\s+/.test(l)) { flushP(); flushL(); html += '<h2>' + inline(l.replace(/^#{2,3}\s+/, '')) + '</h2>'; return; }
+      if (/^[-•]\s+/.test(l)) { flushP(); list.push(l.replace(/^[-•]\s+/, '')); return; }
+      flushL(); para.push(l);
+    });
+    flushP(); flushL();
+    return html;
+  }
+  window.renderMarkdown = md;
+  function renderBlog() {
+    const list = $('#posts');
+    if (list) list.innerHTML = (S.blog || []).map(p => `
+      <a href="post.html?p=${encodeURIComponent(p.slug)}" class="card post-card reveal show">
+        <div class="icon">${esc(p.emoji || '📝')}</div>
+        <div class="meta">${esc(p.cat || '')}${p.minutes ? ' · ' + p.minutes + ' мин' : ''}</div>
+        <h3>${esc(p.title)}</h3><p>${esc(p.desc || '')}</p><span class="more">Читать →</span>
+      </a>`).join('') || '<p style="color:var(--muted)">Статей пока нет.</p>';
+    const art = $('#post');
+    if (art) {
+      const slug = new URLSearchParams(location.search).get('p');
+      const p = (S.blog || []).find(x => x.slug === slug);
+      if (!p) { $('#post-title').textContent = 'Статья не найдена'; $('#post-body').innerHTML = '<p><a href="blog.html" style="color:var(--accent)">Перейти к списку статей</a></p>'; return; }
+      document.title = p.title + ' | Kraftov';
+      const setMeta = (sel, attr, val) => { const m = $(sel); if (m) m.setAttribute(attr, val); };
+      setMeta('meta[name=description]', 'content', p.desc || '');
+      setMeta('meta[property="og:title"]', 'content', p.title);
+      setMeta('meta[property="og:description"]', 'content', p.desc || '');
+      setMeta('link[rel=canonical]', 'href', (S.siteUrl || '').replace(/\/$/, '') + '/post.html?p=' + encodeURIComponent(p.slug));
+      $('#post-meta').textContent = (p.cat || '') + (p.minutes ? ' · ' + p.minutes + ' минут чтения' : '');
+      $('#post-title').textContent = p.title;
+      $('#post-body').innerHTML = md(p.body);
+    }
+  }
+
+  function renderAll() { renderTexts(); renderFaq(); renderPlans(); renderCalc(); renderReviews(); renderPortfolio(); renderBlog(); observe(); }
   applyLang();
 })();

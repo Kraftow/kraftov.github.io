@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Админ-панель | Kraftov</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  body{padding-bottom:110px}
+  .a-head{position:sticky;top:0;z-index:30;background:rgba(11,13,18,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .a-top{display:flex;align-items:center;justify-content:space-between;height:56px;gap:10px}
+  .a-top .logo small{font-family:'Manrope',sans-serif;font-weight:500;color:var(--muted);font-size:13px;margin-left:6px}
+  .conn{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .conn i{width:8px;height:8px;border-radius:50%;background:#64748b;display:inline-block}
+  .conn.on i{background:var(--ok)}
+  .a-tabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+  .a-tabs::-webkit-scrollbar{display:none}
+  .a-tabs button{flex:none;background:var(--bg2);border:1px solid var(--line);color:var(--muted);padding:8px 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .a-tabs button.on{color:#fff;border-color:var(--accent);background:rgba(42,171,238,.14)}
+  .a-main{max-width:760px;margin:0 auto;padding:20px 16px}
+  .a-main h2{font-family:'Unbounded',sans-serif;font-size:20px;margin:6px 0 6px}
+  .a-main h3.sub{font-size:16px;margin:26px 0 10px;color:var(--accent)}
+  .hint{color:var(--muted);font-size:14px;margin-bottom:16px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;display:grid;gap:12px}
+  .fld{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+  .fld input[type=text],.fld input[type=number],.fld input[type=url],.fld input[type=password],.fld textarea,.fld select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--text);font:inherit;font-size:16px;outline:none}
+  .fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--accent)}
+  .fld textarea{min-height:90px;resize:vertical}
+  .fld textarea.big{min-height:320px;font-size:15px;line-height:1.55}
+  .fld.chk{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text);cursor:pointer}
+  .fld.chk input{width:22px;height:22px;accent-color:var(--accent)}
+  .fld .note{font-size:12px;color:var(--muted);opacity:.8}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  details.item{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+  details.item[open]{border-color:rgba(42,171,238,.45)}
+  details.item>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:10px;font-weight:700}
+  details.item>summary::-webkit-details-marker{display:none}
+  details.item>summary .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  details.item>summary .n{color:var(--muted);font-weight:500;font-size:13px}
+  .item-body{padding:0 16px 16px;display:grid;gap:12px}
+  .ctrls{display:flex;gap:6px}
+  .ib{background:var(--bg2);border:1px solid var(--line);color:var(--text);min-width:36px;height:36px;border-radius:10px;font-size:15px;cursor:pointer;padding:0 10px;font-family:inherit}
+  .ib.del{color:var(--err)}
+  .add{width:100%;border:1px dashed var(--line);background:transparent;color:var(--accent);padding:14px;border-radius:14px;font:inherit;font-weight:700;cursor:pointer;margin-bottom:8px}
+  .img-prev{width:100%;max-height:200px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+  .img-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .file-btn{position:relative;overflow:hidden}
+  .file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .savebar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(11,13,18,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .savebar .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+  .savebar .smsg{flex:1;font-size:13px;color:var(--muted);line-height:1.35}
+  .savebar .smsg.ok{color:var(--ok)}.savebar .smsg.err{color:var(--err)}.savebar .smsg.dirty{color:#fbbf24}
+  .savebar .btn{padding:13px 22px;flex:none}
+  .btn:disabled{opacity:.5;pointer-events:none}
+  .steps-ol{padding-left:20px;color:var(--muted);font-size:14px;display:grid;gap:6px;margin-bottom:6px}
+  .steps-ol b{color:var(--text)}
+  .warn{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);color:#fde68a;border-radius:12px;padding:12px 14px;font-size:14px}
+  .preview{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .preview h2{font-family:'Unbounded',sans-serif;font-size:17px;margin:18px 0 8px}
+  .preview p,.preview li{color:#cfd5e2;font-size:15px;margin-bottom:10px}
+  .preview ul{padding-left:20px}
+  @media (max-width:480px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="a-head">
+  <div class="wrap">
+    <div class="a-top">
+      <a href="index.html" class="logo" target="_blank">kraft<span>ov</span><small>админка</small></a>
+      <div class="conn" id="conn"><i></i><span>Не подключено</span></div>
+    </div>
+    <nav class="a-tabs" id="tabs"></nav>
+  </div>
+</header>
+
+<main class="a-main" id="view"></main>
+
+<div class="savebar">
+  <div class="in">
+    <div class="smsg" id="msg">Изменений нет</div>
+    <button class="btn" id="save">Сохранить</button>
+  </div>
+</div>
+
+<script>document.write('<script src="config.js?v='+Date.now()+'"><\/script>')</script>
+<script src="admin.js"></script>
+</body>
+</html>

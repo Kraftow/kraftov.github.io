@@ -3,7 +3,7 @@
   <url><loc>https://example.com/</loc></url>
   <url><loc>https://example.com/portfolio.html</loc></url>
   <url><loc>https://example.com/blog.html</loc></url>
-  <url><loc>https://example.com/blog-telegram-bot.html</loc></url>
-  <url><loc>https://example.com/blog-site-price.html</loc></url>
-  <url><loc>https://example.com/blog-landing-vs-site.html</loc></url>
+  <url><loc>https://example.com/post.html?p=zachem-biznesu-telegram-bot</loc></url>
+  <url><loc>https://example.com/post.html?p=stoimost-sajta</loc></url>
+  <url><loc>https://example.com/post.html?p=lending-ili-sajt</loc></url>
 </urlset>
