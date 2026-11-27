@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Портфолио — сайты и Telegram-боты | Kraftov</title>
+<meta name="description" content="Примеры работ: сайты, лендинги, интернет-магазины и Telegram-боты. Задача, решение и результат каждого проекта.">
+<meta property="og:title" content="Портфолио Kraftov">
+<meta property="og:description" content="Сайты и Telegram-боты: кейсы и примеры работ.">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://example.com/portfolio.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo">kraft<span>ov</span></a>
+    <nav class="nav-links">
+      <a href="index.html#services">Услуги</a>
+      <a href="index.html#prices">Цены</a>
+      <a href="portfolio.html" class="active">Портфолио</a>
+      <a href="blog.html">Блог</a>
+      <a href="index.html#contact">Контакты</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-sm" data-tg>Написать</a>
+      <button class="burger" aria-label="Меню">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero page-hero">
+    <div class="glow"></div>
+    <div class="wrap">
+      <h1>Мои <span class="grad">проекты</span></h1>
+      <p class="lead">Сайты и Telegram-боты, которые я сделал. Нажмите на проект, чтобы увидеть задачу, решение и результат.</p>
+    </div>
+  </div>
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="filters">
+        <button class="tab on" data-filter="all">Все</button>
+        <button class="tab" data-filter="site">Сайты</button>
+        <button class="tab" data-filter="bot">Telegram-боты</button>
+      </div>
+      <div class="grid" id="works"></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2>Хотите такой же проект?</h2>
+        <p>Расскажите о задаче — предложу решение и назову стоимость.</p>
+        <div class="hero-actions">
+          <a class="btn" data-tg>Написать в Telegram</a>
+          <a class="btn btn-ghost" href="index.html#calc">Рассчитать стоимость</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span class="year"></span> kraftov · Сайты и Telegram-боты</div>
+    <nav><a href="index.html">Главная</a><a href="blog.html">Блог</a><a data-tg data-tg-handle>@kraftov044</a></nav>
+  </div>
+</footer>
+
+<a class="float-tg" data-tg aria-label="Telegram">
+  <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+</a>
+<div class="modal" id="modal"><div class="modal-box"><button class="modal-close" aria-label="Закрыть">✕</button><div id="modal-content"></div></div></div>
+
+<script src="config.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
